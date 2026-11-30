@@ -206,7 +206,9 @@ function FactCard({ card }) {
       <div className="px-5 py-5 sm:px-6">
         {/* Stats */}
         {card.stats?.length > 0 && (
-          <div className="grid grid-cols-1 divide-y divide-[#e2dfda] border border-[#e2dfda] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+          <div className={`grid grid-cols-1 divide-y divide-[#e2dfda] border border-[#e2dfda] ${
+            card.stats.length > 1 ? 'sm:grid-cols-2 sm:divide-x sm:divide-y-0' : ''
+          }`}>
             {card.stats.map((stat) => {
               const Icon = ICONS[stat.icon] || Scale;
 
@@ -368,8 +370,8 @@ function renderBlock(block, index, isFirstParagraph) {
   }
 }
 
-// Special layout for the client feature article.
-export default function ClientArticlePage({ article, related = [] }) {
+// Shared layout for client feature articles.
+export default function ClientArticlePage({ article, related = [], showNytCard = false }) {
   const url = absoluteUrl(`/${article.category}/${article.slug}`);
 
   const by = article.byline || {
@@ -746,9 +748,7 @@ export default function ClientArticlePage({ article, related = [] }) {
               </SideBox>
             )}
 
-            {/* NYT Image Card (above Related Stories) */}
-
-            <NytCard />
+            {showNytCard && <NytCard />}
 
             {/* Related Stories */}
 

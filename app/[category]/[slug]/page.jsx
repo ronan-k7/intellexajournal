@@ -170,11 +170,11 @@ export default async function ArticlePage({ params }) {
   const article = getArticle(category, slug);
   if (!article) notFound();
 
-  // Special design for the client feature article.
-  if (slug === CLIENT_ARTICLE_SLUG) {
+  // Shared layout for articles using the client feature template.
+  if (article.template === 'client') {
     const everything = getArticles();
     const related = (article.relatedSlugs || []).map((s) => everything.find((item) => item.slug === s)).filter(Boolean);
-    return <ClientArticlePage article={article} related={related} />;
+    return <ClientArticlePage article={article} related={related} showNytCard={slug === CLIENT_ARTICLE_SLUG} />;
   }
 
   // Special design for the second client feature article.
