@@ -29,6 +29,7 @@ const CORAL = '#e0613f';
 const CORAL_DARK = '#b8452a';
 const PAPER = '#f6f3ec';
 const LINE = '#e2ddd2';
+const LINK = '#1a3a7a'; // navy blue used for inline article links
 
 const longDate = (d) =>
   parseDate(d).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
@@ -47,6 +48,53 @@ const ICONS = {
   news: Newspaper,
   calendar: CalendarDays,
 };
+
+/**
+ * Inline link parser.
+ * In the JSON, write a link as: [visible text](https://example.com)
+ * It renders as a navy, underlined link that opens in a new tab.
+ */
+const INLINE_LINK_RE = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+
+function renderInline(text) {
+  if (!text || typeof text !== 'string') return text;
+
+  const parts = [];
+  let lastIndex = 0;
+  let match;
+  INLINE_LINK_RE.lastIndex = 0;
+
+  while ((match = INLINE_LINK_RE.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    parts.push(
+      <a
+        key={`${match.index}-${match[2]}`}
+        href={match[2]}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="transition-colors hover:!text-[#e0613f]"
+        style={{
+          color: LINK,
+          textDecorationLine: 'underline',
+          textDecorationColor: LINK,
+          textDecorationThickness: '1px',
+          textUnderlineOffset: '3px',
+        }}
+      >
+        {match[1]}
+      </a>
+    );
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+
+  return parts.length ? parts : text;
+}
 
 function Avatar({ initials }) {
   return (
@@ -111,7 +159,7 @@ function renderBlock(block, index, ctx) {
               : 'text-[16.8px]'
           }`}
         >
-          {block.text}
+          {renderInline(block.text)}
         </p>
       );
     }
@@ -183,7 +231,7 @@ export default function RossiniTrumpArticlePage({ article, related = [] }) {
         }}
       />
 
-      {/* ===== HERO: emerald masthead (text) with the photo framed underneath ===== */}
+      {/* ===== HERO: navy masthead (text) with the photo framed underneath ===== */}
       <section
         className="relative text-white"
         style={{ background: `linear-gradient(110deg, ${GREEN} 0%, ${GREEN_2} 100%)` }}
