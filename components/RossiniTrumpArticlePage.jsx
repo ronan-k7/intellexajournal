@@ -363,8 +363,12 @@ export default function RossiniTrumpArticlePage({ article, related = [] }) {
                 className="p-5 text-center text-white"
                 style={{ background: `linear-gradient(135deg, ${GREEN} 0%, ${GREEN_2} 100%)`, borderTop: `4px solid ${CORAL}` }}
               >
-                <span className="mt-3 block font-serif text-[12.5px] leading-[1.45] text-[#cdd6e8]">{article.stat.note}</span>
+                <span className="block font-serif text-[64px] font-black leading-none" style={{ color: CORAL }}>
+                  {article.stat.value}
+                </span>
+                <strong className="mt-1 block font-serif text-[14px] uppercase tracking-[0.08em]">{article.stat.label}</strong>
                 <span className="mx-auto mt-3 block h-px w-10" style={{ background: CORAL }} aria-hidden="true" />
+                <span className="mt-3 block font-serif text-[12.5px] leading-[1.45] text-[#cdd6e8]">{article.stat.note}</span>
               </section>
             )}
 
