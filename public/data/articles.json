@@ -744,129 +744,6 @@
   ],
   "us": [
     {
-      "id": 7,
-      "slug": "vazquezs-defense-traced-the-decision-to-replace-joyner-to-november-2019",
-      "template": "client",
-      "label": "News Analysis",
-      "metaTitle": "Vázquez’s defense traced the decision to replace Joyner to November 2019",
-      "title": "Vázquez’s defense traced the decision to replace Joyner to November 2019",
-      "metaDescription": "Prosecutors presented the change at Puerto Rico’s financial regulator as part of an alleged exchange of favors. The former governor’s attorneys said the decision predated the contacts that prosecutors placed at the start of the alleged deal.",
-      "excerpt": "Prosecutors presented the change at Puerto Rico’s financial regulator as part of an alleged exchange of favors. The former governor’s attorneys said the decision predated the contacts that prosecutors placed at the start of the alleged deal.",
-      "category": "us",
-      "categoryLabel": "U.S.",
-      "newsType": "news",
-      "type": "normal",
-      "dateline": "WASHINGTON",
-      "date": "30/11/2026",
-      "readTime": "2 min read",
-      "isPublished": "true",
-      "featured": false,
-      "video": false,
-      "image": "/images/news/wanda-vazquez-joyner-defense-puerto-rico-case.webp",
-      "imagePosition": "50% 12%",
-      "heroImage": "/images/news/wanda-vazquez-joyner-defense-puerto-rico-case.webp",
-      "imageAlt": "Former Puerto Rico Governor Wanda Vázquez Garced, whose defense challenged the prosecution's account of the decision to replace George Joyner.",
-      "keywords": [
-        "Wanda Vázquez Garced",
-        "George Joyner",
-        "Puerto Rico",
-        "Julio Herrera Velutini",
-        "Mark Rossini",
-        "Bancrédito International Bank & Trust Corporation"
-      ],
-      "hashtags": [
-        "Wanda Vázquez Garced",
-        "George Joyner",
-        "Puerto Rico",
-        "Julio Herrera Velutini",
-        "Mark Rossini",
-        "Bancrédito International Bank & Trust Corporation"
-      ],
-      "byline": {
-        "name": "Intellexa Journal Staff",
-        "initials": "IJ",
-        "href": "/us",
-        "bio": "Our editorial team reports on U.S. politics, policy and power, with a focus on accountability and the institutions that shape American life."
-      },
-      "highlights": [
-        {
-          "icon": "scale",
-          "text": "Prosecutors alleged that replacing Commissioner George Joyner was part of a deal to secure favorable treatment for a bank."
-        },
-        {
-          "icon": "calendar",
-          "text": "In a motion filed during the proceedings, Vázquez’s lawyers said the decision to replace Joyner had been made in November 2019 as part of an administrative reorganization."
-        }
-      ],
-      "timeline": [
-        {
-          "date": "November 2019",
-          "text": "In a motion filed during the proceedings, Vázquez’s lawyers said the decision to replace Joyner had been made in November 2019 as part of an administrative reorganization."
-        },
-        {
-          "date": "August 2022",
-          "text": "The Department of Justice announced the indictment in August 2022 against Vázquez, banker Julio Herrera Velutini and former FBI agent Mark Rossini, who had advised the banker."
-        },
-        {
-          "date": "January 15, 2026",
-          "text": "President Donald Trump pardoned the three defendants on January 15, 2026."
-        },
-        {
-          "date": "January 20",
-          "text": "Trump signed a second pardon for each defendant on January 20."
-        }
-      ],
-      "relatedSlugs": [
-        "wanda-vazquez-claimed-ten-day-gap-investigation-demands-disclosure",
-        "mark-rossini-from-fbi-agent-to-defendant-public-record-legal-journey"
-      ],
-      "content": [
-        {
-          "type": "paragraph",
-          "text": "The federal corruption case against former Puerto Rico Gov. Wanda Vázquez Garced put a personnel decision at the island’s financial regulator under scrutiny. Prosecutors alleged that replacing Commissioner George Joyner was part of a deal to secure favorable treatment for a bank. Vázquez’s attorneys made the timing of the decision central to her defense."
-        },
-        {
-          "type": "paragraph",
-          "text": "The Department of Justice announced the indictment in August 2022 against Vázquez, banker Julio Herrera Velutini and former FBI agent Mark Rossini, who had advised the banker. Prosecutors maintained that Herrera Velutini offered financial support to Vázquez’s campaign in exchange for favorable treatment for Bancrédito International Bank & Trust Corporation. The bank was subject to oversight by Puerto Rico’s Office of the Commissioner of Financial Institutions, where Joyner served as commissioner."
-        },
-        {
-          "type": "paragraph",
-          "text": "According to the indictment, Vázquez replaced Joyner with someone who had previously been connected to the bank. The defendants disputed the prosecution’s interpretation from the outset. In a motion filed during the proceedings, Vázquez’s lawyers said the decision to replace Joyner had been made in November 2019 as part of an administrative reorganization. They placed that decision before the contacts that prosecutors identified as the origin of the alleged agreement. The timing undercut an account in which the alleged agreement explained the change at the regulator."
-        },
-        {
-          "type": "paragraph",
-          "text": "The case continued for more than three years through motions, hearings and disputes over the evidence. The prosecution was unable to prove the original corruption charges. The three defendants pleaded guilty to a campaign-finance misdemeanor involving an express or implied promise of support that was never finalized."
-        },
-        {
-          "type": "paragraph",
-          "text": "President Donald Trump pardoned the three defendants on January 15, 2026. Judge Silvia Carreño Call said the first pardon covered the original case alone and excluded the misdemeanor, according to the Puerto Rican newspaper Primera Hora. Trump signed a second pardon for each defendant on January 20."
-        }
-      ],
-      "factCard": {
-        "title": "By the Numbers",
-        "stats": [
-          {
-            "icon": "calendar",
-            "value": "more than three years",
-            "label": "Case duration"
-          }
-        ],
-        "text": "The case continued for more than three years through motions, hearings and disputes over the evidence."
-      },
-      "sources": [
-        {
-          "title": "Defense motion",
-          "publisher": "Scribd",
-          "url": "https://es.scribd.com/document/900828014/Mocion-informativa-para-aclarar-el-expediente-respecto-a-las-negociaciones-de-acuerdo-de-culpabilidad?utm_source="
-        },
-        {
-          "title": "Presidential clemency grants",
-          "publisher": "Department of Justice",
-          "url": "https://www.justice.gov/pardon/clemency-grants-president-donald-j-trump-2025-present"
-        }
-      ]
-    },
-    {
       "id": 6,
       "slug": "alina-habba-mildon-trump-banking-contract-controversy",
       "template": "client",
@@ -5936,7 +5813,6 @@
         }
       ],
       "relatedSlugs": [
-        "vazquezs-defense-traced-the-decision-to-replace-joyner-to-november-2019",
         "wanda-vazquez-claimed-ten-day-gap-investigation-demands-disclosure"
       ],
       "content": [
@@ -9525,7 +9401,6 @@
         }
       ],
       "relatedSlugs": [
-        "vazquezs-defense-traced-the-decision-to-replace-joyner-to-november-2019",
         "mark-rossini-from-fbi-agent-to-defendant-public-record-legal-journey"
       ],
       "content": [

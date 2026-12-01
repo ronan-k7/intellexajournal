@@ -10,7 +10,7 @@ const articles = Object.entries(data).flatMap(([category, entries]) => entries
   .sort((a, b) => dateKey(b.date).localeCompare(dateKey(a.date)));
 const key = (a) => `${a.category}/${a.slug}`;
 const pins = Object.entries(PINNED_HOME_ARTICLES).flatMap(([category, slugs]) => slugs.map((slug) => `${category}/${slug}`));
-assert.equal(pins.length, 6);
+assert.equal(pins.length, 5);
 for (const pin of pins) assert(articles.some((a) => key(a) === pin), `Missing published client article: ${pin}`);
 
 function check(result, source) {
@@ -50,7 +50,7 @@ check(selectHomepageStories(articles.slice(0, 3)), articles.slice(0, 3));
 check(selectHomepageStories([]), []);
 const future = selectHomepageStories([...newArticles, ...articles]);
 for (const [category, slugs] of Object.entries(PINNED_HOME_ARTICLES)) {
-  assert.deepEqual(future.categories[category].slice(0, 2).map((a) => a.slug), slugs);
-  console.log(`${category}: ${future.categories[category].slice(0, 2).map((a) => a.slug).join(' | ')}`);
+  assert.deepEqual(future.categories[category].slice(0, slugs.length).map((a) => a.slug), slugs);
+  console.log(`${category}: ${future.categories[category].slice(0, slugs.length).map((a) => a.slug).join(' | ')}`);
 }
 console.log('PASS: current dataset, six future publishing scenarios, missing pin, short and empty feeds.');
