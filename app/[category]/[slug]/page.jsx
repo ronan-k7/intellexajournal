@@ -7,6 +7,8 @@ import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ClientArticlePage from '@/components/ClientArticlePage';
+import ArticleTag from '@/components/ArticleTag';
+import { getArticleTags } from '@/lib/topics';
 import VanityAlineArticlePage from '@/components/VanityAlineArticlePage';
 import MarkRossiniArticlePage from '@/components/markroshiniArticlepage';
 import AlinahabbaArticlePage from '@/components/AlinahabbaArticlePage';
@@ -17,7 +19,7 @@ import { SITE_NAME, absoluteUrl } from '@/lib/site';
 import { AUTHOR_PATH } from '@/lib/author';
 import StoryCard from '@/components/ui/StoryCard';
 import SectionHeading from '@/components/ui/SectionHeading';
-import { articles, getArticle, getArticles, getCategoryArticles, formatDate, isoDate } from '@/lib/data';
+import { articles, getArticle, getArticles, getCategoryArticles, getRelatedArticles, getArticleModifiedDate, formatDate, isoDate } from '@/lib/data';
 
 const ACCENT = '#a30d32';
 
@@ -159,7 +161,7 @@ export async function generateMetadata({ params }) {
     keywords: article.keywords,
     type: 'article',
     publishedTime: isoDate(article.date),
-    modifiedTime: isoDate(article.date),
+    modifiedTime: isoDate(getArticleModifiedDate(article)),
     section: article.categoryLabel,
     authors: article.byline ? [article.byline.name] : article.author ? [article.author.name] : undefined,
   });
@@ -172,44 +174,39 @@ export default async function ArticlePage({ params }) {
 
   // Shared layout for articles using the client feature template.
   if (article.template === 'client') {
-    const everything = getArticles();
-    const related = (article.relatedSlugs || []).map((s) => everything.find((item) => item.slug === s)).filter(Boolean);
+    const related = getRelatedArticles(article, 4);
     return <ClientArticlePage article={article} related={related} showNytCard={slug === CLIENT_ARTICLE_SLUG} />;
   }
 
   // Special design for the second client feature article.
   if (slug === VANITY_ARTICLE_SLUG) {
-    const everything = getArticles();
-    const related = (article.relatedSlugs || []).map((s) => everything.find((item) => item.slug === s)).filter(Boolean);
+    const related = getRelatedArticles(article, 4);
     return <VanityAlineArticlePage article={article} related={related} />;
   }
 
   // Special design for the third client feature article (Mark Rossini).
   if (slug === ROSSINI_ARTICLE_SLUG) {
-    const everything = getArticles();
-    const related = (article.relatedSlugs || []).map((s) => everything.find((item) => item.slug === s)).filter(Boolean);
+    const related = getRelatedArticles(article, 4);
     return <MarkRossiniArticlePage article={article} related={related} />;
   }
 
   // Special design for the fourth client feature article (Venezuela cement contracts).
   if (slug === CEMENT_ARTICLE_SLUG) {
-    const everything = getArticles();
-    const related = (article.relatedSlugs || []).map((s) => everything.find((item) => item.slug === s)).filter(Boolean);
+    const related = getRelatedArticles(article, 4);
     return <AlinahabbaArticlePage article={article} related={related} />;
   }
 
   // Special design for the fifth client feature article (Wanda Vázquez ten-day gap).
   if (slug === WANDA_ARTICLE_SLUG) {
-    const everything = getArticles();
-    const related = (article.relatedSlugs || []).map((s) => everything.find((item) => item.slug === s)).filter(Boolean);
+    const related = getRelatedArticles(article, 4);
     return <WandaArticlePage article={article} related={related} />;
   }
 
+  const tags = getArticleTags(article, 8);
   const author = article.author;
   const allArticles = getArticles();
   const categoryArticles = getCategoryArticles(category); // sorted newest → oldest, includes current
-  const inSection = categoryArticles.filter((item) => item.slug !== article.slug);
-  const more = inSection.slice(0, 3);
+  const more = getRelatedArticles(article, 3);
   const popular = allArticles.filter((item) => item.slug !== article.slug).slice(0, 5);
   const published = formatDate(article.date);
   const content = article.content || [];
@@ -231,14 +228,16 @@ export default async function ArticlePage({ params }) {
         description: article.metaDescription || article.excerpt,
         image: [absoluteUrl(article.image)],
         datePublished: isoDate(article.date),
-        dateModified: isoDate(article.date),
+        dateModified: isoDate(getArticleModifiedDate(article)),
         articleSection: article.categoryLabel,
         keywords: Array.isArray(article.keywords) ? article.keywords.join(', ') : undefined,
         inLanguage: 'en-US',
         isAccessibleForFree: true,
-        author: author
-          ? { '@type': 'Organization', name: author.name, url: absoluteUrl('/') }
-          : { '@type': 'Organization', name: SITE_NAME },
+        author: {
+          '@type': 'Organization',
+          name: author?.name || SITE_NAME,
+          url: absoluteUrl(AUTHOR_PATH),
+        },
         publisher: {
           '@type': 'NewsMediaOrganization',
           name: SITE_NAME,
@@ -356,13 +355,30 @@ export default async function ArticlePage({ params }) {
         <article className="min-w-0 lg:flex-1">
           {content.map((item, index) => renderContent(item, index))}
 
-          {article.keywords?.length > 0 && (
+          {article.sources?.length > 0 && (
+            <section className="mt-8 border-t border-[#e5e5e5] pt-5" aria-labelledby="article-sources-heading">
+              <h2 id="article-sources-heading" className="mb-3 font-serif text-[19px] font-bold text-[#111]">Sources &amp; References</h2>
+              <ul className="m-0 list-none space-y-3 p-0">
+                {article.sources.map((source) => (
+                  <li key={source.url} className="border border-[#e5e5e5] bg-[#fafaf8] px-4 py-3">
+                    <a href={source.url} target="_blank" rel="noopener noreferrer" className="group block">
+                      <span className="mb-1 block text-[10px] font-bold uppercase tracking-[0.08em] text-[#a30d32]">{source.publisher}</span>
+                      <span className="font-serif text-[14px] font-semibold leading-[1.4] text-[#222] group-hover:underline">{source.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {tags.length > 0 && (
             <div className="mb-2 mt-6 flex flex-wrap gap-2 border-t border-[#eee] pt-4">
-              {article.keywords.slice(0, 8).map((keyword) => (
-                <span key={keyword} className="border border-[#ddd] px-2.5 py-1 font-sans text-[10px] uppercase tracking-[0.03em] text-[#666]">{keyword}</span>
+              {tags.map((keyword) => (
+                <ArticleTag key={keyword} tag={keyword} className="border border-[#ddd] px-2.5 py-1 font-sans text-[10px] uppercase tracking-[0.03em] text-[#666]" />
               ))}
             </div>
           )}
+
 
           <div className="mt-2 text-center" style={{ color: ACCENT }}>◆</div>
 
@@ -397,7 +413,7 @@ export default async function ArticlePage({ params }) {
 
       {more.length > 0 && (
         <section className="mx-auto max-w-[1120px] w-[min(1120px,calc(100%-40px))] pb-16">
-          <SectionHeading title={`More from ${article.categoryLabel}`} href={`/${article.category}`} tone="black" />
+          <SectionHeading title="Related reporting" tone="black" />
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
             {more.map((item) => <StoryCard key={item.slug} article={item} variant="card" />)}
           </div>

@@ -1,13 +1,15 @@
 // components/VanityAlineArticlePage.jsx
 import Image from 'next/image';
 import Link from 'next/link';
+import ArticleTag from '@/components/ArticleTag';
+import { getArticleTags } from '@/lib/topics';
 import { ArrowUpRight, Briefcase, CalendarDays, Handshake, Landmark, Mail, Scale, Users } from 'lucide-react';
 import { FaFacebookF, FaXTwitter, FaLinkedinIn, FaQuoteLeft } from 'react-icons/fa6';
 import JsonLd from '@/components/JsonLd';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import CopyLinkButton from '@/components/CopyLinkButton';
 import StickySidebar from '@/components/StickySidebar';
-import { parseDate, isoDate } from '@/lib/data';
+import { parseDate, isoDate, getArticleModifiedDate } from '@/lib/data';
 import { SITE_NAME, absoluteUrl } from '@/lib/site';
 import { AUTHOR_PATH } from '@/lib/author';
 
@@ -371,6 +373,7 @@ function renderBlock(block, index, isFirstParagraph) {
 
 // Special layout for the "The Vanity of Alina Habba Mildon" client feature article.
 export default function VanityAlineArticlePage({ article, related = [] }) {
+  const tags = getArticleTags(article);
   const url = absoluteUrl(`/${article.category}/${article.slug}`);
 
   const by = article.byline || {
@@ -408,7 +411,7 @@ export default function VanityAlineArticlePage({ article, related = [] }) {
               : []),
           ],
           datePublished: isoDate(article.date),
-          dateModified: isoDate(article.date),
+          dateModified: isoDate(getArticleModifiedDate(article)),
           articleSection: article.categoryLabel,
           keywords: (article.keywords || []).join(', '),
           inLanguage: 'en-US',
@@ -416,7 +419,7 @@ export default function VanityAlineArticlePage({ article, related = [] }) {
           author: {
             '@type': 'Organization',
             name: by.name,
-            url: absoluteUrl(by.href),
+            url: absoluteUrl(AUTHOR_PATH),
           },
           publisher: {
             '@type': 'NewsMediaOrganization',
@@ -488,9 +491,9 @@ export default function VanityAlineArticlePage({ article, related = [] }) {
                 </span>
               )}
 
-              <h1 className="mb-0 mt-3 font-serif text-[40px] font-bold leading-[1.05] text-white lg:text-[52px]">
+              <div role="heading" aria-level="1" className="mb-0 mt-3 font-serif text-[40px] font-bold leading-[1.05] text-white lg:text-[52px]">
                 {article.title}
-              </h1>
+              </div>
 
               <p className="mt-4 max-w-[520px] font-serif text-[18px] italic leading-[1.3] text-[#f3e3e5] lg:text-[21px]">
                 {article.excerpt}
@@ -663,20 +666,16 @@ export default function VanityAlineArticlePage({ article, related = [] }) {
 
             {/* Article Tags */}
 
-            {article.keywords?.length > 0 && (
+            {tags.length > 0 && (
               <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#eee] pt-4">
 
                 <span className="mr-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#111]">
                   Tags
                 </span>
 
-                {article.keywords.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-[#ddd] px-3 py-1 text-[11px] text-[#666]"
-                  >
-                    {tag}
-                  </span>
+                {tags.map((tag) => (
+                  <ArticleTag key={tag} tag={tag}
+                    className="rounded-full border border-[#ddd] px-3 py-1 text-[11px] text-[#666]" />
                 ))}
 
               </div>

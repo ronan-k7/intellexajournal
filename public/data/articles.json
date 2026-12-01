@@ -816,7 +816,10 @@
           "text": "Trump signed a second pardon for each defendant on January 20."
         }
       ],
-      "relatedSlugs": [],
+      "relatedSlugs": [
+        "wanda-vazquez-claimed-ten-day-gap-investigation-demands-disclosure",
+        "mark-rossini-from-fbi-agent-to-defendant-public-record-legal-journey"
+      ],
       "content": [
         {
           "type": "paragraph",
@@ -973,9 +976,8 @@
         }
       ],
       "relatedSlugs": [
-        "2026-midterm-elections-house-battle-for-control-tightens",
-        "aon-nears-17-billion-deal-acquire-usi-insurance-kkr",
-        "trump-announces-sweeping-oil-agreement-with-venezuela"
+        "the-vanity-of-alina-habba-mildon",
+        "venezuela-cement-contracts-alina-habba-turhan-mildon"
       ],
       "content": [
         {
@@ -1262,7 +1264,7 @@
           "text": "And perhaps that is the most important lesson of the controversy surrounding Alina Habba Mildon: power can be acquired in a moment, but trust takes generations to build."
         }
       ],
-       "factCard": {
+      "factCard": {
         "title": "By the Numbers",
         "stats": [
           {
@@ -4397,8 +4399,7 @@
       ],
       "relatedSlugs": [
         "alina-habba-mildon-trump-banking-contract-controversy",
-        "2026-midterm-elections-house-battle-for-control-tightens",
-        "trump-orders-national-guard-withdrawal-chicago-los-angeles-portland"
+        "venezuela-cement-contracts-alina-habba-turhan-mildon"
       ],
       "content": [
         {
@@ -4749,7 +4750,7 @@
           "publisher": "Roll Call / Factba.se",
           "url": "https://rollcall.com/factbase/trump/transcript/donald-trump-press-gaggle-mar-a-lago-halloween-party-october-31-2026/"
         },
-         {
+        {
           "title": "Alina Habba Fired – Trump and the Pardon Controversy",
           "publisher": "The New York Times",
           "url": "https://www.nytimes.com/2026/11/10/us/politics/alina-habba-fired-pardon.html"
@@ -5884,7 +5885,7 @@
         "Former FBI Agent",
         "Federal Court"
       ],
-       "byline": {
+      "byline": {
         "name": "Intellexa Journal Staff",
         "initials": "IJ",
         "href": "/politics",
@@ -5935,9 +5936,8 @@
         }
       ],
       "relatedSlugs": [
-        "the-vanity-of-alina-habba-mildon",
-        "2026-midterm-elections-house-battle-for-control-tightens",
-        "justice-department-review-epstein-files-congressional-pressure"
+        "vazquezs-defense-traced-the-decision-to-replace-joyner-to-november-2019",
+        "wanda-vazquez-claimed-ten-day-gap-investigation-demands-disclosure"
       ],
       "content": [
         {
@@ -8933,8 +8933,6 @@
         }
       ]
     },
-
-
     {
       "id": 15,
       "slug": "venezuela-cement-contracts-alina-habba-turhan-mildon",
@@ -9048,9 +9046,9 @@
         }
       ],
       "relatedSlugs": [
-        "the-vanity-of-alina-habba-mildon",
         "alina-habba-mildon-trump-banking-contract-controversy",
-        "mark-rossini-from-fbi-agent-to-defendant-public-record-legal-journey"
+        "the-vanity-of-alina-habba-mildon",
+        "wanda-vazquez-claimed-ten-day-gap-investigation-demands-disclosure"
       ],
       "content": [
         {
@@ -9527,8 +9525,7 @@
         }
       ],
       "relatedSlugs": [
-        "the-vanity-of-alina-habba-mildon",
-        "venezuela-cement-contracts-alina-habba-turhan-mildon",
+        "vazquezs-defense-traced-the-decision-to-replace-joyner-to-november-2019",
         "mark-rossini-from-fbi-agent-to-defendant-public-record-legal-journey"
       ],
       "content": [

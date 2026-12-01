@@ -1,13 +1,15 @@
 // components/ClientArticlePage.jsx
 import Image from 'next/image';
 import Link from 'next/link';
+import ArticleTag from '@/components/ArticleTag';
+import { getArticleTags } from '@/lib/topics';
 import { ArrowUpRight, Briefcase, CalendarDays, Handshake, Landmark, Mail, Scale, Users } from 'lucide-react';
 import { FaFacebookF, FaXTwitter, FaLinkedinIn, FaQuoteLeft } from 'react-icons/fa6';
 import JsonLd from '@/components/JsonLd';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import CopyLinkButton from '@/components/CopyLinkButton';
 import StickySidebar from '@/components/StickySidebar';
-import { parseDate, isoDate } from '@/lib/data';
+import { parseDate, isoDate, getArticleModifiedDate } from '@/lib/data';
 import { SITE_NAME, absoluteUrl } from '@/lib/site';
 import { AUTHOR_PATH } from '@/lib/author';
 
@@ -372,6 +374,7 @@ function renderBlock(block, index, isFirstParagraph) {
 
 // Shared layout for client feature articles.
 export default function ClientArticlePage({ article, related = [], showNytCard = false }) {
+  const tags = getArticleTags(article);
   const url = absoluteUrl(`/${article.category}/${article.slug}`);
 
   const by = article.byline || {
@@ -409,7 +412,7 @@ export default function ClientArticlePage({ article, related = [], showNytCard =
               : []),
           ],
           datePublished: isoDate(article.date),
-          dateModified: isoDate(article.date),
+          dateModified: isoDate(getArticleModifiedDate(article)),
           articleSection: article.categoryLabel,
           keywords: (article.keywords || []).join(', '),
           inLanguage: 'en-US',
@@ -417,7 +420,7 @@ export default function ClientArticlePage({ article, related = [], showNytCard =
           author: {
             '@type': 'Organization',
             name: by.name,
-            url: absoluteUrl(by.href),
+            url: absoluteUrl(AUTHOR_PATH),
           },
           publisher: {
             '@type': 'NewsMediaOrganization',
@@ -653,20 +656,16 @@ export default function ClientArticlePage({ article, related = [], showNytCard =
 
             {/* Article Tags */}
 
-            {article.keywords?.length > 0 && (
+            {tags.length > 0 && (
               <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#eee] pt-4">
 
                 <span className="mr-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#111]">
                   Tags
                 </span>
 
-                {article.keywords.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-[#ddd] px-3 py-1 text-[11px] text-[#666]"
-                  >
-                    {tag}
-                  </span>
+                {tags.map((tag) => (
+                  <ArticleTag key={tag} tag={tag}
+                    className="rounded-full border border-[#ddd] px-3 py-1 text-[11px] text-[#666]" />
                 ))}
 
               </div>

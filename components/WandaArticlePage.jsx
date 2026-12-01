@@ -1,6 +1,8 @@
 // components/WandaArticlePage.jsx
 import Image from 'next/image';
 import Link from 'next/link';
+import ArticleTag from '@/components/ArticleTag';
+import { getArticleTags } from '@/lib/topics';
 import {
   CalendarDays,
   Clock,
@@ -17,7 +19,7 @@ import JsonLd from '@/components/JsonLd';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import CopyLinkButton from '@/components/CopyLinkButton';
 import StickySidebar from '@/components/StickySidebar';
-import { parseDate, isoDate } from '@/lib/data';
+import { parseDate, isoDate, getArticleModifiedDate } from '@/lib/data';
 import { SITE_NAME, absoluteUrl } from '@/lib/site';
 import { AUTHOR_PATH } from '@/lib/author';
 
@@ -198,6 +200,7 @@ function HeroMeta({ article }) {
 
 // Layout for the Wanda Vázquez "ten-day gap" opinion & analysis piece.
 export default function WandaArticlePage({ article, related = [] }) {
+  const tags = getArticleTags(article);
   const url = absoluteUrl(`/${article.category}/${article.slug}`);
   const by = article.byline || { name: SITE_NAME, initials: 'IJ', bio: '', href: `/${article.category}` };
   const content = article.content || [];
@@ -221,7 +224,7 @@ export default function WandaArticlePage({ article, related = [] }) {
           description: article.metaDescription || article.excerpt,
           image: [absoluteUrl(article.image)],
           datePublished: isoDate(article.date),
-          dateModified: isoDate(article.date),
+          dateModified: isoDate(getArticleModifiedDate(article)),
           articleSection: article.categoryLabel,
           keywords: (article.keywords || []).join(', '),
           inLanguage: 'en-US',
@@ -317,17 +320,13 @@ export default function WandaArticlePage({ article, related = [] }) {
 
             <Asks card={article.factCard} />
 
-            {article.keywords?.length > 0 && (
+            {tags.length > 0 && (
               <div className="mt-8 flex flex-wrap items-center gap-2 border-t pt-5" style={{ borderColor: LINE }}>
                 <span className="mr-1 text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#111]">Tags</span>
-                {article.keywords.map((tag) => (
-                  <span
-                    key={tag}
+                {tags.map((tag) => (
+                  <ArticleTag key={tag} tag={tag}
                     className="rounded-full border px-3 py-1 text-[11px] text-[#555]"
-                    style={{ borderColor: '#d4cfc3', background: PAPER }}
-                  >
-                    {tag}
-                  </span>
+                    style={{ borderColor: '#d4cfc3', background: PAPER }} />
                 ))}
               </div>
             )}

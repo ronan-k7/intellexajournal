@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "predev": "npm run seo",
+    "seo": "node scripts/generate-seo-files.mjs",
+    "prebuild": "npm run seo"
   },
   "dependencies": {
     "lucide-react": "^1.33.0",

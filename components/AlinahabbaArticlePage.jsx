@@ -2,6 +2,8 @@
 // components/AlinahabbaArticlePage.jsx
 import Image from 'next/image';
 import Link from 'next/link';
+import ArticleTag from '@/components/ArticleTag';
+import { getArticleTags } from '@/lib/topics';
 import {
   Building2,
   CalendarDays,
@@ -20,7 +22,7 @@ import JsonLd from '@/components/JsonLd';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import CopyLinkButton from '@/components/CopyLinkButton';
 import StickySidebar from '@/components/StickySidebar';
-import { parseDate, isoDate } from '@/lib/data';
+import { parseDate, isoDate, getArticleModifiedDate } from '@/lib/data';
 import { SITE_NAME, absoluteUrl } from '@/lib/site';
 import { AUTHOR_PATH } from '@/lib/author';
 
@@ -285,6 +287,7 @@ function HeroMeta({ article, light = false }) {
 
 // Layout for the "Venezuela cement contracts / Habba–Mildon" client feature article.
 export default function AlinahabbaArticlePage({ article, related = [] }) {
+  const tags = getArticleTags(article);
   const url = absoluteUrl(`/${article.category}/${article.slug}`);
   const by = article.byline || { name: SITE_NAME, initials: 'IJ', bio: '', href: `/${article.category}` };
   const content = article.content || [];
@@ -315,7 +318,7 @@ export default function AlinahabbaArticlePage({ article, related = [] }) {
           description: article.metaDescription || article.excerpt,
           image: [absoluteUrl(article.image)],
           datePublished: isoDate(article.date),
-          dateModified: isoDate(article.date),
+          dateModified: isoDate(getArticleModifiedDate(article)),
           articleSection: article.categoryLabel,
           keywords: (article.keywords || []).join(', '),
           inLanguage: 'en-US',
@@ -378,9 +381,9 @@ export default function AlinahabbaArticlePage({ article, related = [] }) {
                 </span>
               )}
 
-              <h1 className="mb-0 mt-3 font-serif text-[29px] font-bold leading-[1.1] text-white lg:text-[35px]">
+              <div role="heading" aria-level="1" className="mb-0 mt-3 font-serif text-[29px] font-bold leading-[1.1] text-white lg:text-[35px]">
                 {article.title}
-              </h1>
+              </div>
 
               <p className="mt-4 max-w-[520px] font-serif text-[15px] italic leading-[1.4] text-[#d5dce7] lg:text-[16.5px]">
                 {article.excerpt}
@@ -484,13 +487,11 @@ export default function AlinahabbaArticlePage({ article, related = [] }) {
               </section>
             )}
 
-            {article.keywords?.length > 0 && (
+            {tags.length > 0 && (
               <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-[#eee] pt-4">
                 <span className="mr-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-[#111]">Tags</span>
-                {article.keywords.map((tag) => (
-                  <span key={tag} className="rounded-full border border-[#ddd] px-3 py-1 text-[11px] text-[#666]">
-                    {tag}
-                  </span>
+                {tags.map((tag) => (
+                  <ArticleTag key={tag} tag={tag} className="rounded-full border border-[#ddd] px-3 py-1 text-[11px] text-[#666]" />
                 ))}
               </div>
             )}

@@ -5,19 +5,13 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { FaXTwitter, FaInstagram, FaRedditAlien, FaFacebookF } from 'react-icons/fa6';
 import { SiMedium, SiSubstack } from 'react-icons/si';
-import { categoryList, articles } from '@/lib/data';
+import { categoryList, searchArticles } from '@/lib/client-data';
 
 const ACCENT = '#a30d32';
 
 // ── Flat, searchable list of every published article ──────────────────────
-const ALL_ARTICLES = articles.map((article) => ({
-  id: article.id,
-  title: article.title,
-  slug: article.slug,
-  category: article.category,
-  categoryLabel: article.categoryLabel,
-  excerpt: article.excerpt || ''
-}));
+const ALL_ARTICLES = searchArticles;
+const normalizeSearch = (value) => String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 // ── Social links ──────────────────────────────────────────────────────────
 const SOCIAL_ICONS = [
@@ -109,11 +103,12 @@ export default function Header() {
       return;
     }
 
-    const lower = query.toLowerCase();
-    const filtered = ALL_ARTICLES.filter(
-      (article) =>
-        article.title.toLowerCase().includes(lower) || article.excerpt.toLowerCase().includes(lower)
-    ).slice(0, 8);
+    const lower = normalizeSearch(query);
+    const filtered = ALL_ARTICLES.filter((article) => {
+      const searchable = [article.title, article.excerpt, ...(article.keywords || [])]
+        .map(normalizeSearch);
+      return searchable.some((value) => value.includes(lower));
+    }).slice(0, 8);
 
     setSearchResults(filtered);
   };

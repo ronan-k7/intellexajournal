@@ -9,6 +9,7 @@ import {
 } from 'react-icons/fa6';
 import { SiMedium, SiSubstack } from 'react-icons/si';
 import { getArticles } from '@/lib/data';
+import { TOPICS } from '@/lib/topics';
 
 const ACCENT = '#a30d32';
 
@@ -37,7 +38,7 @@ const footerLinkGroups = [
       { label: 'Advertise With Us', href: '/advertise' },
       { label: 'Careers', href: '/careers' },
       { label: 'Contact Us', href: '/contact' },
-      { label: 'Newsletters', href: '/newsletters' },
+       { label: 'Newsletters', href: '/newsletters' },
       { label: 'Sitemap', href: '/sitemap.xml' },
       { label: 'RSS Feed', href: '/feed.xml' },
     ],
@@ -127,7 +128,7 @@ export default function Footer() {
               </p>
             </div>
           </div>
-
+          
           <div className="hidden h-14 w-px bg-[#ddd] lg:block" />
 
           <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0">
@@ -154,7 +155,7 @@ export default function Footer() {
 
       <div className="mx-auto max-w-[1200px] px-5 py-10">
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-5 lg:gap-6">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.25fr)_repeat(4,minmax(0,1fr))_minmax(0,1.5fr)] lg:gap-4 xl:gap-6">
 
           {/* Column 1: Brand */}
 
@@ -178,8 +179,8 @@ export default function Footer() {
               Independent journalism. Trusted coverage from local communities
               to the global stage.
             </p>
-
-            <div className="mt-4 flex gap-2">
+            
+            <div className="mt-4 flex flex-wrap gap-2">
 
               {socialLinks.map(({ name, href, Icon }) => (
                 <a
@@ -225,12 +226,29 @@ export default function Footer() {
                     </Link>
                   </li>
                 ))}
-
+                
               </ul>
+
             </div>
           ))}
 
-          {/* Column 5: Latest Updates */}
+          {/* Column 5: Topics */}
+
+          <nav aria-label="Topic archives" className="group/col min-w-0 lg:col-span-1">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.08em]">Topics</h3>
+            <span className="mt-2 block h-[2px] w-6 transition-all duration-300 group-hover/col:w-10" style={{ background: ACCENT }} />
+            <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 lg:block lg:space-y-2">
+              {TOPICS.map(({ name, slug }) => (
+                <li key={slug} className="min-w-0">
+                  <Link href={`/topics/${slug}`} className="inline-block text-[11px] leading-snug text-[#aaa] underline decoration-transparent underline-offset-4 transition-colors hover:text-[#a30d32] hover:decoration-[#a30d32] lg:text-[13px]">
+                    {name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Column 6: Latest Updates */}
 
           <div className="min-w-0 lg:col-span-1">
 
@@ -279,7 +297,7 @@ export default function Footer() {
                       </span>
 
                     </span>
-
+                    
                   </Link>
 
                 </li>

@@ -1,6 +1,8 @@
 # Intellexa Journal — robots.txt
 User-agent: *
 Allow: /
+Allow: /_next/
 Disallow: /api/
 
 Sitemap: https://www.intellexajournal.com/sitemap.xml
+Sitemap: https://www.intellexajournal.com/news-sitemap.xml
