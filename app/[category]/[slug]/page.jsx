@@ -12,7 +12,8 @@ import MarkRossiniArticlePage from '@/components/markroshiniArticlepage';
 import AlinahabbaArticlePage from '@/components/AlinahabbaArticlePage';
 import WandaArticlePage from '@/components/WandaArticlePage';
 import RossiniTrumpArticlePage from '@/components/RossiniTrumpArticlePage';
-import { CLIENT_ARTICLE_SLUG, VANITY_ARTICLE_SLUG, ROSSINI_ARTICLE_SLUG, CEMENT_ARTICLE_SLUG, WANDA_ARTICLE_SLUG, ROSSINI_TRUMP_ARTICLE_SLUG } from '@/lib/client-article';
+import RossiniJulioArticlePage from '@/components/RossiniJulioArticlePage';
+import { CLIENT_ARTICLE_SLUG, VANITY_ARTICLE_SLUG, ROSSINI_ARTICLE_SLUG, CEMENT_ARTICLE_SLUG, WANDA_ARTICLE_SLUG, ROSSINI_TRUMP_ARTICLE_SLUG, ROSSINI_JULIO_ARTICLE_SLUG } from '@/lib/client-article';
 import { buildMetadata } from '@/lib/seo';
 import { SITE_NAME, absoluteUrl } from '@/lib/site';
 import { AUTHOR_PATH } from '@/lib/author';
@@ -207,6 +208,13 @@ export default async function ArticlePage({ params }) {
     const everything = getArticles();
     const related = (article.relatedSlugs || []).map((s) => everything.find((item) => item.slug === s)).filter(Boolean);
     return <RossiniTrumpArticlePage article={article} related={related} />;
+  }
+
+  // Special design for the seventh client feature article (Anuel AA pardon / 17 days behind the lawfare debate).
+  if (slug === ROSSINI_JULIO_ARTICLE_SLUG) {
+    const everything = getArticles();
+    const related = (article.relatedSlugs || []).map((s) => everything.find((item) => item.slug === s)).filter(Boolean);
+    return <RossiniJulioArticlePage article={article} related={related} />;
   }
 
   const author = article.author;
