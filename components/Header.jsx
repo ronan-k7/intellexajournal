@@ -15,6 +15,7 @@ const normalizeSearch = (value) => String(value || '').normalize('NFKD').replace
 
 // ── Social links ──────────────────────────────────────────────────────────
 const SOCIAL_ICONS = [
+  { label: 'X (Twitter)', href: 'https://x.com/Intellexa_Journ', Icon: FaXTwitter },
   { label: 'Instagram', href: 'https://www.instagram.com/intellexa_journal/', Icon: FaInstagram },
    { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596167224735', Icon: FaFacebookF },
   { label: 'Reddit', href: 'https://www.reddit.com/user/Intellexa_Journal/', Icon: FaRedditAlien },

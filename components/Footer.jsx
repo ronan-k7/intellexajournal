@@ -59,6 +59,7 @@ const footerLinkGroups = [
 ];
 
 const socialLinks = [
+  { name: 'X (Twitter)', href: 'https://x.com/Intellexa_Journ', Icon: FaXTwitter },
   { name: 'Instagram', href: 'https://www.instagram.com/intellexa_journal/', Icon: FaInstagram },
   { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61596167224735', Icon: FaFacebookF },
   { name: 'Reddit', href: 'https://www.reddit.com/user/Intellexa_Journal/', Icon: FaRedditAlien },
@@ -180,7 +181,7 @@ export default function Footer() {
               to the global stage.
             </p>
             
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-4 flex flex-wrap gap-2 lg:flex-nowrap lg:gap-1 xl:gap-1.5">
 
               {socialLinks.map(({ name, href, Icon }) => (
                 <a
@@ -188,9 +189,9 @@ export default function Footer() {
                   href={href}
                   aria-label={name}
                   {...linkProps(href)}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-[#333] text-[#ccc] transition-colors hover:border-[#a30d32] hover:text-white"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#333] text-[#ccc] transition-colors hover:border-[#a30d32] hover:text-white lg:h-6 lg:w-6"
                 >
-                  <Icon className="h-3.5 w-3.5" />
+                  <Icon className="h-3.5 w-3.5 lg:h-3 lg:w-3" />
                 </a>
               ))}
 
