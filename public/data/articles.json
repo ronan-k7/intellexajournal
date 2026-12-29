@@ -9017,6 +9017,137 @@
           "text": "Google has not publicly answered Nanda’s claims in the reports reviewed. Attention now turns to whether the company responds, whether more researchers follow, and what METR’s independent testing turns up as AI agents take on more complex tasks with little human oversight. The episode adds to a broader debate over whether frontier labs can police themselves or need stronger outside oversight."
         }
       ]
+    },
+    {
+      "id": 11,
+      "slug": "pentagon-removes-cxmt-chinese-military-companies-list",
+      "metaTitle": "Pentagon Removes CXMT From Chinese Military List",
+      "title": "Pentagon Drops Chinese Chipmaker CXMT From Military Companies List",
+      "metaDescription": "The Pentagon is removing Chinese chipmaker CXMT from its 1260H military list after a court ruling. See what changes and which U.S. limits remain.",
+      "excerpt": "The Defense Department is taking CXMT off its Chinese military companies list, citing an appeals court ruling. Other U.S. restrictions remain.",
+      "category": "technology",
+      "categoryLabel": "Technology",
+      "newsType": "news",
+      "type": "normal",
+      "date": "29/12/2026",
+      "readTime": "3 min read",
+      "isPublished": "true",
+      "featured": false,
+      "video": false,
+      "image": "/images/news/pentagon-removes-cxmt-chinese-chipmaker-military-list.webp",
+      "imageAlt": "Blue CXMT logo on a computer circuit board as the Pentagon removes the Chinese chipmaker from its military list",
+      "keywords": [
+        "CXMT",
+        "Pentagon removes CXMT",
+        "CXMT blacklist",
+        "ChangXin Memory Technologies",
+        "Pentagon 1260H list",
+        "Chinese military companies list",
+        "China chipmaker",
+        "DRAM memory chips",
+        "Micron stock",
+        "U.S. chip export controls",
+        "Export Controls Modernization Act",
+        "U.S.-China tech war",
+        "Technology",
+        "United States"
+      ],
+      "takeaways": [
+        "The Pentagon is removing CXMT, China’s largest DRAM maker, from its Section 1260H list of Chinese military companies.",
+        "The department cited an August appeals court ruling and said it may list the company again on other grounds.",
+        "Export controls and a federal procurement ban set for December 2027 still affect CXMT."
+      ],
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "WASHINGTON — The Pentagon is removing ChangXin Memory Technologies, known as CXMT, from its list of Chinese military companies, giving China’s largest maker of DRAM memory chips a significant win as Washington tightens technology controls."
+        },
+        {
+          "type": "paragraph",
+          "text": "The decision appears in a Federal Register notice released Monday and scheduled for formal publication Tuesday. The Defense Department cited an Aug. 18 federal appeals court ruling, but it reserved the right to put CXMT back on the list if other grounds support that step."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Court ruling drives the reversal"
+        },
+        {
+          "type": "paragraph",
+          "text": "The ruling came from the U.S. Court of Appeals for the District of Columbia Circuit in a case brought by Hesai Technology, a Chinese maker of lidar sensors. The court found that the Pentagon designated Hesai without giving it a fair chance to challenge the evidence."
+        },
+        {
+          "type": "paragraph",
+          "text": "CXMT filed its own lawsuit in August, arguing that it designs chips for civilian and commercial use and was wrongly included. The Pentagon had added the company to the latest version of the list in June."
+        },
+        {
+          "type": "paragraph",
+          "text": "The removal should not be read as a clean bill of health. The notice does not amount to a court finding about CXMT’s relationship with China’s military."
+        },
+        {
+          "type": "paragraph",
+          "text": "The distinction matters. A procedural ruling can force the government to revisit how it designates a company without settling the underlying national security question. That leaves CXMT with relief for now, but no guarantee that it will last."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Memory chip stocks feel the pressure"
+        },
+        {
+          "type": "paragraph",
+          "text": "Investors reacted quickly. In premarket trading Monday, Micron Technology fell 4.2%, SanDisk lost 4.1% and SK Hynix’s U.S.-listed shares slid 4.3%."
+        },
+        {
+          "type": "paragraph",
+          "text": "The concern is competition. CXMT held 9% of global DRAM revenue in the third quarter, ranking fourth behind Samsung Electronics, SK Hynix and Micron, according to Counterpoint Research. That is up from 4% in the second quarter of 2025."
+        },
+        {
+          "type": "paragraph",
+          "text": "Demand tied to artificial intelligence has made memory a strategic business. CXMT also raised about $8.6 billion in July in Asia’s largest initial public offering of 2026, adding financial muscle to its expansion plans."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Which restrictions still apply?"
+        },
+        {
+          "type": "paragraph",
+          "text": "For readers tracking what this means in practice, the key point is that one list is only part of the picture. The 1260H designation mainly affects business with the Defense Department. It does not by itself bar private companies from buying CXMT products, although a listing can damage a company’s reputation and make potential customers more cautious."
+        },
+        {
+          "type": "paragraph",
+          "text": "Separate Commerce Department controls still limit China’s access to advanced DRAM manufacturing equipment and high-bandwidth memory. A separate law will also restrict federal government purchases of CXMT chips, and products containing them, starting Dec. 23, 2027."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Chip export law adds new tension"
+        },
+        {
+          "type": "paragraph",
+          "text": "The delisting landed one day after President Donald Trump said he would let the Export Controls Modernization Act of 2026 become law without his signature. The measure, which Congress passed without a single opposing vote, is set to take effect as law Jan. 1."
+        },
+        {
+          "type": "paragraph",
+          "text": "Trump called the bill unnecessary and said it would seriously damage relations with China. The legislation tightens controls on advanced chips and pushes allies, including Japan and the Netherlands, to align their limits on chipmaking equipment."
+        },
+        {
+          "type": "paragraph",
+          "text": "China’s Foreign Ministry objected Monday, warning that the law would destabilize global semiconductor supply chains and that Beijing would respond firmly if Washington implemented it."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "What to watch next"
+        },
+        {
+          "type": "paragraph",
+          "text": "The immediate question is whether the Pentagon builds a new case for relisting CXMT. Its notice clearly leaves that option open."
+        },
+        {
+          "type": "paragraph",
+          "text": "The larger test is how strictly the new export law is carried out. Equipment access could shape CXMT’s growth far more than its removal from a single Pentagon roster. For chip buyers and investors, Monday’s decision eases one source of pressure, but it does not settle the broader contest between Washington and Beijing over the technology powering AI."
+        }
+      ]
     }
   ],
   "investigation": [
