@@ -8197,6 +8197,151 @@
           "text": "In a health alert issued Dec. 4, the CDC warned that holiday travel and large winter gatherings are likely to drive more cases in the coming months. The agency updates its national measles data every week, and the next reports will show whether federal death figures move closer to state counts and whether HHS signs off on the new definition."
         }
       ]
+    },
+    {
+      "id": 11,
+      "slug": "cdc-adenovirus-activity-us-winter-2026",
+      "metaTitle": "CDC: Adenovirus Elevated in Parts of US This Winter",
+      "title": "Adenovirus Runs High in Parts of US as Americans Ask About a ‘Mystery Virus’",
+      "metaDescription": "CDC says adenovirus is elevated in parts of the US. Learn the symptoms, how it spreads, why home tests miss it and when to seek medical care this winter.",
+      "excerpt": "Adenovirus is elevated in some areas of the country, according to the CDC, and may explain some illnesses that home tests fail to identify.",
+      "category": "health",
+      "categoryLabel": "Health",
+      "newsType": "news",
+      "type": "normal",
+      "date": "31/12/2026",
+      "readTime": "4 min read",
+      "isPublished": "true",
+      "featured": false,
+      "video": false,
+      "image": "/images/news/adenovirus-particles-electron-microscope-image.webp",
+      "imageAlt": "Colorized electron microscope image showing a cluster of purple adenovirus particles on a tan background.",
+      "keywords": [
+        "adenovirus",
+        "adenovirus symptoms",
+        "mystery virus 2026",
+        "mystery virus going around",
+        "what virus is going around",
+        "sick but testing negative for COVID and flu",
+        "is adenovirus contagious",
+        "how long does adenovirus last",
+        "adenovirus treatment",
+        "CDC respiratory virus update",
+        "Health",
+        "United States"
+      ],
+      "takeaways": [
+        "The CDC’s Dec. 29 update says respiratory adenovirus is elevated in some areas of the country.",
+        "About 4.1% of lab tests were positive for adenovirus in the week ending Dec. 19, compared with 2.6% a year earlier.",
+        "Home tests for COVID-19, flu and RSV do not detect adenovirus.",
+        "No antiviral drug is approved specifically for adenovirus, and no vaccine is available to the general public."
+      ],
+      "content": [
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Adenovirus activity remains elevated"
+        },
+        {
+          "type": "paragraph",
+          "text": "Adenovirus is circulating at elevated levels in parts of the United States, adding to a crowded winter of coughs, fevers and sore throats that has many Americans wondering whether a “mystery virus” is going around."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Centers for Disease Control and Prevention reported the trend in its Dec. 29 respiratory illness update. CDC laboratory data show about 4.1% of tests were positive for adenovirus in the week ending Dec. 19, up from 2.6% during the comparable week of 2025."
+        },
+        {
+          "type": "paragraph",
+          "text": "Adenovirus is far from the only germ making people sick. In the same week, flu was found in 19.4% of clinical lab samples, rhinovirus or enterovirus in 16% and COVID-19 in 6.8%. Seasonal flu remains elevated nationally, while COVID-19 activity is rising from low levels, the CDC said."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Is there a new mystery virus?"
+        },
+        {
+          "type": "paragraph",
+          "text": "There is no evidence that a newly discovered virus is behind the wave of complaints. Much of the confusion comes from testing. Home kits look for COVID-19, flu and sometimes respiratory syncytial virus, or RSV, but they cannot detect adenovirus. A negative result therefore does not mean a person is healthy or has an unknown infection."
+        },
+        {
+          "type": "paragraph",
+          "text": "Adenovirus may account for some of these cases, but rhinoviruses, human metapneumovirus, common coronaviruses and certain bacteria can cause similar symptoms. Only laboratory testing can tell many of them apart."
+        },
+        {
+          "type": "paragraph",
+          "text": "One negative COVID-19 home test is also not the final word. The Food and Drug Administration advises people with symptoms to test again 48 hours later. That step matters because COVID-19 and flu have antiviral treatments that work best when started early."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Adenovirus symptoms to watch"
+        },
+        {
+          "type": "paragraph",
+          "text": "Most adenovirus infections feel like a cold or mild flu. Common signs include fever, sore throat, cough and congestion. Some people also develop pink eye, nausea, vomiting, diarrhea or stomach pain."
+        },
+        {
+          "type": "paragraph",
+          "text": "The virus can occasionally lead to bronchitis or pneumonia. People with weakened immune systems, or existing lung or heart disease, face a higher risk of severe illness."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "How the virus spreads"
+        },
+        {
+          "type": "paragraph",
+          "text": "Adenoviruses spread through coughs and sneezes, close contact such as shaking hands, and contaminated surfaces. They can also pass through stool or poorly chlorinated pool water. Some people continue to shed the virus for weeks after they feel better."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Case numbers are hard to measure"
+        },
+        {
+          "type": "paragraph",
+          "text": "Nobody knows exactly how many Americans have had adenovirus this season. Health care providers are not required to test for it or report cases, so many infections and outbreaks go unrecorded. Test positivity shows the share of submitted samples that contain the virus, not the share of people infected."
+        },
+        {
+          "type": "paragraph",
+          "text": "Local patterns can also differ from the national picture. NBC News reported that wastewater monitoring found increased adenovirus activity in several Texas counties in late November and early December before levels began to fall."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Treatment and prevention"
+        },
+        {
+          "type": "paragraph",
+          "text": "No antiviral medication is approved specifically to treat adenovirus, and there is no vaccine for the general public. Antibiotics do not work against viral infections. Most people recover with rest, fluids and over-the-counter remedies used as directed on the label."
+        },
+        {
+          "type": "paragraph",
+          "text": "To limit spread, wash hands often with soap and water, cover coughs and sneezes, avoid touching your eyes, nose and mouth, improve indoor airflow and stay home when sick."
+        },
+        {
+          "type": "paragraph",
+          "text": "These habits matter most around infants, older relatives and anyone with a weakened immune system, especially while several respiratory viruses are circulating at once."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "When to seek medical care"
+        },
+        {
+          "type": "paragraph",
+          "text": "Seek emergency care for trouble breathing, chest pain or pressure, or confusion. A fever or cough that improves and then returns or worsens also needs urgent attention. Parents of sick infants and people with weakened immune systems should contact a doctor early."
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "What to watch next"
+        },
+        {
+          "type": "paragraph",
+          "text": "Holiday travel and gatherings may not yet be reflected in current figures. Because of the New Year’s holiday, the CDC will not update its respiratory data on Jan. 1. Updates are expected to resume Tuesday, Jan. 5, 2027."
+        }
+      ]
     }
   ],
   "technology": [
